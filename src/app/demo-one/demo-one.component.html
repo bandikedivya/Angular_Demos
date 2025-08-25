@@ -1,0 +1,63 @@
+<!--Attributes are defined by HTML. Properties are accessed from DOM (Document Object Model) nodes.-->
+
+<!--While writing HTML code, you can define attributes on your HTML elements. Then, once the browser parses your code, a corresponding DOM node will be created. This node is an object, and therefore it has properties.-->
+
+<!--🔹 What is Property Binding?
+
+In Angular, Property Binding is used to bind values from the component (TypeScript file/ .ts) to HTML element properties.
+Syntax:  [propertyname] , The declared variable in .ts file will be mentioned in the [].
+-->
+<h1>Property Binding</h1>
+<div>
+  <label>Student Name:</label>
+  <input [type]="inputtype" />
+</div>
+<br>
+<!--Applying Property Binding for Type and Value-->
+<div>
+  <label>Registered Date:</label>
+  <input [type]="inputtype" [value]="DateofReg" />
+</div>
+
+<br />
+
+<div>
+    <label> Email Id: </label>
+    <input [type]="inputType" [value]="inputValue" />   
+</div>
+<br>
+
+
+<!-- Different Types like Checkbox, Radio-->
+<input [type]="type2" />
+<input [type]="type2" [checked]="IsChecked" />
+<input [type]="type2" [disabled]="Isdisabled" />
+
+<input [type]="type3" />
+
+
+<p>Welcome to <strong> Misard Academy</strong>, The Learning Portal</p>
+<a href="https://misardacademy.com/courses/courses-main/javascript-training">Misard Learning Portal Link</a>
+  
+
+<!-- Applying Property Binding for href -->
+<!-- Using Property Binding-->
+<br />
+<p>Using <strong>Property Binding</strong></p>
+<a [href]="PortalUrl">Misard Learning Portal Link </a>
+
+<!--Applying Property Binding for id-->
+<h3 [id]="dynamicId">Applied Property Binding For Id</h3>
+
+
+<!--Applying Property Binding for src-->
+<img [src]="imagepath" [alt]="altmgs" />
+
+<br>
+
+
+<video width="640" height="360" controls>
+  <source [src]="videoUrl" />
+  Welcome Video
+</video>
+<!--Adding the controls attribute enables the browser’s default playback interface—typically including play/pause, volume, timeline-scrubbing, and sometimes fullscreen options-->
