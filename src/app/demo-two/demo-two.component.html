@@ -1,0 +1,67 @@
+<!-- Topic: Load Dynamic content by using ngcontainer and ngtemplate -->
+
+<!-- <ng-container> It is a Structural Directive, 
+     used to deploy template based on the condition,
+         without adding extra elements to the DOM . -->
+
+
+<!-- <ng-template> This will not be rendered directly. 
+  It will be rendered based on the condition, by using ng-container.
+
+
+  The [ngTemplateOutlet] Angular directive is used on <ng-container> 
+    to dynamically render the chosen template. -->
+    
+
+<!-- Template for loading state -->
+<ng-template #loadingTemp>
+  <div class="alert alert-info text-center">
+    <span class="spinner-border spinner-border-sm"></span>
+    Loading...
+  </div>
+</ng-template>
+
+<!-- Template for main content state -->
+<ng-template #contentTemp>
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Hello, {{ userName }}!</h5>
+      <p class="card-text">Welcome to <b>Misard Academy</b>, The Learning Portal.</p>
+    </div>
+  </div>
+</ng-template>
+
+
+
+<!-- *ngTemplateOutlet → Angular directive that inserts a template dynamically. -->
+<!-- Container that dynamically loads the appropriate template -->
+<ng-container
+  *ngTemplateOutlet=" isLoading ? loadingTemp : contentTemp ">
+</ng-container>
+    
+ 
+<!---------------------------- Example - 2 --------------------------------->
+
+<!--Context (let-message="message") allows passing dynamic message into templates-->
+
+<div class="container py-4">
+  <h3 class="mb-3">Misard Academy:</h3>
+  <div class="btn-group mb-4">
+    <button class="btn btn-primary" (click)="select('courses')">Courses</button>
+    <button class="btn btn-success" (click)="select('projects')">Projects</button>
+    <button class="btn btn-warning" (click)="select('jobs')">Careers</button>
+  </div>
+
+  <ng-container
+    *ngTemplateOutlet="cardTemplate; context: { title: title, body: body }">
+  </ng-container>
+
+  <ng-template #cardTemplate let-title="title" let-body="body">
+    <div class="card">
+      <div class="card-header">{{ title }}</div>
+      <div class="card-body">
+        <p class="card-text">{{ body }}</p>
+      </div>
+    </div>
+  </ng-template>
+</div>
